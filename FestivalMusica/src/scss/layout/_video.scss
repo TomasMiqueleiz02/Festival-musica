@@ -1,0 +1,49 @@
+@use 'base/variables' as v;
+@use 'base/mixin' as mq;
+
+.video{
+    position: relative;
+    //Control de Overlay de video
+    min-height: 50rem;
+    max-height: 70rem;
+    overflow: hidden;  
+
+    .overlay{
+        position:absolute;
+        background: linear-gradient(
+            270deg,
+            rgba(v.$morado,60%),
+            rgba( darken(v.$morado,20%),90%)
+        );
+        inset:0; //Esto remplata al top 0 bottom 0 right y left 0 selecciona todo lo quye hay en el div
+        display: flex;
+        align-items: center;
+    }
+
+
+    video{
+        display: block;
+        width: auto;
+        @include mq.desktop{
+            width: 100%;
+        }
+    }
+}
+.contenido-video{
+    z-index:10; //Para traer adelante del contenedor el texto ya que con posicion absoluta el texto queda atras del contenedor
+    h2{
+        color:v.$blanco;
+        font-size: 7rem;
+        margin:0;
+
+    }
+    p{
+        background-color: v.$rosa;
+        display: inline-block;
+        padding: 1rem 2rem;
+        margin-top: 1rem;
+        color: v.$blanco;
+        font-size: 2.4rem;
+        font-weight: 700;
+    }
+}

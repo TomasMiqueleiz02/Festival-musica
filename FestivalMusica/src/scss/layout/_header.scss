@@ -1,0 +1,61 @@
+@use 'base/variables' as v;
+@use 'base/mixin' as mq;
+
+.header{
+    background-color: v.$verde;
+    @include mq.tablet{
+        &.fixed{
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: .1rem  .2rem .3rem #333;
+    }
+
+    }
+
+
+    @include mq.telefono{
+
+    }
+
+    .contenido-header{
+        padding: 2rem;
+        @include mq.tablet{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        }
+
+    }
+    h1{
+        color: v.$blanco;
+        text-align: center;
+        @include mq.tablet{
+            margin: 0;
+            text-align: left;
+        }
+       
+    }
+    
+}
+
+.navegacion-principal{
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 2rem;
+   @include mq.tablet{
+    flex-direction: row;
+   }
+    a{
+    color: v.$blanco;
+    font-size: 2.4rem;
+    &:hover,&.active{
+        color:v.$amarillo
+    } 
+    } 
+}
+
+
+
